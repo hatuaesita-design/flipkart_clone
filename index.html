@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Flipkart Clone</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f1f3f6;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: #2874f0;
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+    }
+
+    .navbar h1 {
+      margin: 0;
+      font-size: 24px;
+    }
+
+    .search-bar input {
+      padding: 0.5rem;
+      width: 300px;
+      border: none;
+      border-radius: 4px;
+    }
+
+    .search-bar button {
+      padding: 0.5rem;
+      margin-left: 0.5rem;
+      background: #ff9f00;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .cart-btn {
+      background: #fff;
+      color: #2874f0;
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+     
+    }
+
+    /* Products Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      padding: 2rem;
+    }
+
+    .product {
+     display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+
+    }
+
+    .product img {
+      width: 100%;
+      height: 150px;
+      object-fit: contain;
+      margin-bottom: 1rem;
+    }
+
+    .product h3 {
+      margin: 0.5rem 0;
+    }
+
+    .product p {
+      color: green;
+      font-weight: bold;
+    }
+
+    .button {
+      margin-top: 1rem;
+      padding: 0.5rem 1rem;
+      background: #2874f0;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      width: 100px;
+    }
+
+    /* Cart Modal */
+    .cart-modal {
+      position: fixed;
+      top: 10%;
+      right: 10%;
+      background: white;
+      padding: 1rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+      display: none;
+      z-index: 1000;
+      width: 300px;
+    }
+
+    .cart-modal h3 {
+      margin-top: 0;
+    }
+
+    .cart-items {
+      max-height: 200px;
+      overflow-y: auto;
+      margin-bottom: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="navbar">
+    <button><a href="profile.html">profile</a></button>
+    <h1>Flipkart</h1>
+    <div class="search-bar">
+      <input type="text" placeholder="Search for products...">
+      <button>Search</button>
+    </div>
+    <button class="cart-btn" onclick="toggleCart()">Cart (<span id="cartCount">0</span>)</button>
+  </div>
+
+  <div class="product-grid">
+    <div class="product">
+      <img src="phone.jpg" alt="Smartphone">
+      <h3>Smartphone</h3>
+      <p>₹12999</p>
+      <button class="button" onclick="addToCart('Smartphone', 12999)">Add to Cart</button>
+    </div>
+    <div class="product">
+      <img src="headphone.jpg" alt="Headphones">
+      <h3>Headphones</h3>
+      <p>₹2499</p>
+      <button class="button" onclick="addToCart('Headphones', 2499)">Add to Cart</button>
+    </div>
+    <div class="product">
+      <img src="laptop.jpg" alt="Laptop">
+      <h3>Laptop</h3>
+      <p>₹49999</p>
+      <button class="button" onclick="addToCart('Laptop', 49999)">Add to Cart</button>
+    </div>
+    <div class="product">
+      <img src="kurta.jpg" alt=" Casual Kurta">
+      <h3> Casual Kurta</h3>
+      <p>₹9999</p>
+      <button class="button" onclick="addToCart(' Casual Kurta', 9999)">Add to Cart</button>
+    </div>
+    <div class="product">
+      <img src="pink.jpg" alt="Silk Pink Kurta">
+      <h3>Silk Pink Kurta</h3>
+      <p>₹1,999</p>
+      <button class="button" onclick="addToCart('Silk Pink Kurta', 1,999)">Add to Cart</button>
+    </div>
+    <div class="product">
+      <img src="purple.jpg" alt="Silk Purple Kurta">
+      <h3>Silk Pink Kurta</h3>
+      <p>₹2,999</p>
+      <button class="button" onclick="addToCart('Silk Purple Kurta', 2,999)">Add to Cart</button>
+    </div>
+   <div class="product">
+      <img src="100-2-salicylic-acid-face-wash.jpg" alt="salicylic-acid-face-wash">
+      <h3>salicylic-acid-face-wash</h3>
+      <p>₹999</p>
+      <button class="button" onclick="addToCart('salicylic-acid-face-wash', 999)">Add to Cart</button>
+    </div>
+     <div class="product">
+      <img src="Dot & Key Vitamin C.jpg" alt="Dot & Key Vitamin C Face Wash">
+      <h3>Dot & Key Vitamin C Face Wash</h3>
+      <p>₹899</p>
+      <button class="button" onclick="addToCart('Dot & Key Vitamin C Face Wash', 899)">Add to Cart</button>
+    </div>
+     <div class="product">
+      <img src="Salicylic Acid Face Wash.jpg" alt="Salicylic Acid Face Wash">
+      <h3>Salicylic Acid Face Wash</h3>
+      <p>₹799</p>
+      <button class="button" onclick="addToCart('Salicylic Acid Face Wash', 799)">Add to Cart</button>
+    </div>
+    <div class="product">
+      <img src="Astronaut-Backcover.jpg" alt="Astronaut-Backcover">
+      <h3>Astronaut-Backcover</h3>
+      <p>₹299</p>
+      <button class="button" onclick="addToCart('Astronaut-Backcover', 299)">Add to Cart</button>
+    </div>
+    <div class="product">
+      <img src="Bottles.jpg" alt="Bottles">
+      <h3>Bottles</h3>
+      <p>₹399</p>
+      <button class="button" onclick="addToCart('Bottles', 399)">Add to Cart</button>
+    </div>
+    <div class="product">
+      <img src="Car Decor.jpg" alt="Car Decor">
+      <h3>Car Decor</h3>
+      <p>₹799</p>
+      <button class="button" onclick="addToCart('Car Decor', 799)">Add to Cart</button>
+    </div>
+    <div class="product">
+      <img src="Cycle Showpiece.jpg" alt="Cycle Showpiece">
+      <h3>Cycle Showpiece</h3>
+      <p>₹1,099</p>
+      <button class="button" onclick="addToCart('Cycle Showpiece', 1099)">Add to Cart</button>
+    </div>
+    <div class="product">
+      <img src="Ganesh Idol.jpg" alt="Ganesh Idol">
+      <h3>Ganesh Idol</h3>
+      <p>₹7,799</p>
+      <button class="button" onclick="addToCart('Ganesh Idol', 7,799)">Add to Cart</button>
+    </div>
+    <div class="product">
+      <img src="Iron Showpiece.jpg" alt="Iron Showpiece">
+      <h3>Iron Showpiece</h3>
+      <p>₹3,999</p>
+      <button class="button" onclick="addToCart('Iron Showpiece', 3,999)">Add to Cart</button>
+    </div>
+    <div class="product">
+      <img src="Krishna idol.jpg" alt="Krishna idol">
+      <h3>Krishna idol</h3>
+      <p>₹7,999</p>
+      <button class="button" onclick="addToCart('Krishna idol', 7,799)">Add to Cart</button>
+    </div>
+    <div class="product">
+      <img src="LAKME 9TO5 POWER FOUNDATION COMPACT.jpg" alt="LAKME 9TO5 POWER FOUNDATION COMPACT">
+      <h3>LAKME 9TO5 POWER FOUNDATION COMPACT</h3>
+      <p>₹999</p>
+      <button class="button" onclick="addToCart('LAKME 9TO5 POWER FOUNDATION COMPACT', 999)">Add to Cart</button>
+    </div>
+    <div class="product">
+      <img src="LAKME COMPACT.jpg" alt="LAKME COMPACT">
+      <h3>LAKME COMPACT</h3>
+      <p>₹899</p>
+      <button class="button" onclick="addToCart('LAKME COMPACT', 899)">Add to Cart</button>
+    </div>
+    <div class="product">
+      <img src="LED Dream Catcher.jpg" alt="LED Dream Catcher">
+      <h3>LED Dream Catcher</h3>
+      <p>₹599</p>
+      <button class="button" onclick="addToCart('LED Dream Catcher', 599)">Add to Cart</button>
+    </div>
+    <div class="product">
+      <img src="Lights Dreamcatcher.jpg" alt="Lights Dreamcatcher">
+      <h3>Lights Dreamcatcher</h3>
+      <p>₹699</p>
+      <button class="button" onclick="addToCart('Lights Dreamcatcher', 699)">Add to Cart</button>
+    </div>
+    <div class="product">
+      <img src="Lord Buddha Idol.jpg" alt="Lord Buddha Idol">
+      <h3>Lord Buddha Idol</h3>
+      <p>₹3,999</p>
+      <button class="button" onclick="addToCart('Lord Buddha Idol', 3,999)">Add to Cart</button>
+    </div>
+    <div class="product">
+      <img src="lord-krishna-brass-idol.jpg" alt="Lord-krishna-brass-idol">
+      <h3>Lord-krishna-brass-idol</h3>
+      <p>₹8,999</p>
+      <button class="button" onclick="addToCart('Lord-krishna-brass-idol', 8,999)">Add to Cart</button>
+    </div>
+    <div class="product">
+      <img src="Luxury Hand Bag(Green).jpg" alt="Luxury Hand Bag(Green)">
+      <h3>Luxury Hand Bag(Green)</h3>
+      <p>₹6,999</p>
+      <button class="button" onclick="addToCart('Luxury Hand Bag(Green)', 6,999)">Add to Cart</button>
+    </div>
+    <div class="product">
+      <img src="Makeup Brush.jpg" alt="Makeup Brush">
+      <h3>Makeup Brush</h3>
+      <p>₹899</p>
+      <button class="button" onclick="addToCart('Makeup Brush', 899)">Add to Cart</button>
+    </div>
+    <div class="product">
+      <img src="Makeup-Brush.jpg" alt="Makeup-Brush">
+      <h3>Makeup-Brush</h3>
+      <p>₹204</p>
+      <button class="button" onclick="addToCart('Makeup-Brush', 204)">Add to Cart</button>
+    </div>
+    <div class="product">
+      <img src="Mini Showpiece Statue.jpg" alt="Mini Showpiece Statue">
+      <h3>Mini Showpiece Statue</h3>
+      <p>₹699</p>
+      <button class="button" onclick="addToCart('Mini Showpiece Statue', 699)">Add to Cart</button>
+    </div>
+    <div class="product">
+      <img src="Miniature Showpiece Set .jpg" alt="Miniature Showpiece Set">
+      <h3>Miniature Showpiece Set</h3>
+      <p>₹799</p>
+      <button class="button" onclick="addToCart('Miniature Showpiece Set', 799)">Add to Cart</button>
+    </div>
+    <div class="product">
+      <img src="Monk Clay Showpiece.jpg" alt="Monk Clay Showpiece">
+      <h3>Monk Clay Showpiece</h3>
+      <p>₹899</p>
+      <button class="button" onclick="addToCart('Monk Clay Showpiece', 899)">Add to Cart</button>
+    </div>
+    <div class="product">
+      <img src="Moonelo Everything Tote Baga.jpg" alt="Moonelo Everything Tote Baga">
+      <h3>Moonelo Everything Tote Baga</h3>
+      <p>₹8,999</p>
+      <button class="button" onclick="addToCart('Moonelo Everything Tote Baga', 8,999)">Add to Cart</button>
+    </div>
+    <div class="product">
+      <img src="Peach ballet flats for woman.jpg" alt="Peach ballet flats for woman">
+      <h3>Peach ballet flats for woman</h3>
+      <p>₹3,999</p>
+      <button class="button" onclick="addToCart('Peach ballet flats for woman', 3,999)">Add to Cart</button>
+    </div>
+    <div class="product">
+      <img src="Pink Backcover.jpg" alt="Pink Backcover">
+      <h3>Pink Backcover</h3>
+      <p>₹899</p>
+      <button class="button" onclick="addToCart('Pink Backcover', 899)">Add to Cart</button>
+    </div>
+    <div class="product">
+      <img src="Small-Mini-Jelly-Purse-Handbag.jpg" alt="Small-Mini-Jelly-Purse-Handbag">
+      <h3>Small-Mini-Jelly-Purse-Handbag</h3>
+      <p>₹2,999</p>
+      <button class="button" onclick="addToCart('Small-Mini-Jelly-Purse-Handbag', 2,999)">Add to Cart</button>
+    </div>
+    <div class="product">
+      <img src="Spider Man Charger Case.jpg" alt="Spider Man Charger Case">
+      <h3>Spider Man Charger Case</h3>
+      <p>₹2,899</p>
+      <button class="button" onclick="addToCart('Spider Man Charger Case', 2,899)">Add to Cart</button>
+    </div>
+    <div class="product">
+      <img src="Spider Man Keychains.jpg" alt="Spider Man Keychains">
+      <h3>Spider Man Keychains</h3>
+      <p>₹899</p>
+      <button class="button" onclick="addToCart('Spider Man Keychains', 899)">Add to Cart</button>
+    </div>
+    <div class="product">
+      <img src="Spider-man phone case.jpg" alt="Spider-man phone case">
+      <h3>Spider-man phone case</h3>
+      <p>₹699</p>
+      <button class="button" onclick="addToCart('Spider-man phone case', 699)">Add to Cart</button>
+    </div>
+    <div class="product">
+      <img src="Spiderman Classic Phone Case.jpg" alt="Spiderman Classic Phone Case">
+      <h3>Spiderman Classic Phone Case</h3>
+      <p>₹899</p>
+      <button class="button" onclick="addToCart('Spiderman Classic Phone Case', 899)">Add to Cart</button>
+    </div>
+    <div class="product">
+      <img src="spiderman-eyes-phone-case.jpg" alt="spiderman-eyes-phone-case">
+      <h3>spiderman-eyes-phone-case</h3>
+      <p>₹799</p>
+      <button class="button" onclick="addToCart('spiderman-eyes-phone-case', 799)">Add to Cart</button>
+    </div>
+    <div class="product">
+      <img src="Swan pair Showpiece.jpg" alt="Swan pair Showpiece">
+      <h3>Swan pair Showpiece</h3>
+      <p>₹749</p>
+      <button class="button" onclick="addToCart('Swan pair Showpiece', 749)">Add to Cart</button>
+    </div>
+    <div class="product">
+      <img src="Tinted Powder.jpg" alt="Tinted Powder">
+      <h3>Tinted Powder</h3>
+      <p>₹899</p>
+      <button class="button" onclick="addToCart('Tinted Powder', 899)">Add to Cart</button>
+    </div>
+    <div class="product">
+      <img src="Water Bottles with Straw for Kid.jpg" alt="Water Bottles with Straw for Kid">
+      <h3>Water Bottles with Straw for Kid</h3>
+      <p>₹399</p>
+      <button class="button" onclick="addToCart('Water Bottles with Straw for Kid', 399)">Add to Cart</button>
+    </div>
+    <div class="product">
+      <img src="white shoes.jpg" alt="white shoes">
+      <h3>white shoes</h3>
+      <p>₹599</p>
+      <button class="button" onclick="addToCart('white shoes', 599)">Add to Cart</button>
+    </div>
+    <div class="product">
+      <img src="Women's shoes with heels.jpg" alt="Women's shoes with heels">
+      <h3>Women's shoes with heels</h3>
+      <p>₹899</p>
+      <button class="button" onclick="addToCart('Women's shoes with heels', 899)">Add to Cart</button>
+    </div>
+
+  </div>
+
+  <div class="cart-modal" id="cartModal">
+    <h3>Your Cart</h3>
+    <div class="cart-items" id="cartItems"></div>
+    <p><strong>Total: ₹<span id="cartTotal">0</span></strong></p>
+  </div>
+
+  <script>
+    let cart = [];
+
+    function addToCart(productName, price) {
+      cart.push({ name: productName, price: price });
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const cartCount = document.getElementById('cartCount');
+      const cartItems = document.getElementById('cartItems');
+      const cartTotal = document.getElementById('cartTotal');
+
+      cartCount.textContent = cart.length;
+
+      let html = '';
+      let total = 0;
+
+      cart.forEach((item, index) => {
+        html += <p>${item.name} - ₹${item.price}</p>;
+        total += item.price;
+      });
+
+      cartItems.innerHTML = html || "<p>Cart is empty</p>";
+      cartTotal.textContent = total;
+    }
+
+    function toggleCart() {
+      const modal = document.getElementById('cartModal');
+      modal.style.display = modal.style.display === 'block' ? 'none' : 'block';
+    }
+  </script>
+
+</body>
+</html>

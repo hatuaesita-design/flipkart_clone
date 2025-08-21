@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Profile - Flipkart</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f1f3f6;
+    }
+
+    .header {
+      background-color: #2874f0;
+      color: white;
+      padding: 1rem;
+      text-align: center;
+      font-size: 24px;
+    }
+
+    .profile-box {
+      background: white;
+      width: 400px;
+      margin: 2rem auto;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .profile-pic {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background-color: #ddd;
+      margin: 0 auto 1rem;
+      display: block;
+    }
+
+    .info {
+      text-align: center;
+    }
+
+    .info h2 {
+      margin: 0.5rem 0;
+    }
+
+    .info p {
+      color: #555;
+    }
+
+    .btn-logout {
+      margin-top: 2rem;
+      padding: 10px 20px;
+      background-color: #ff3e3e;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .btn-logout:hover {
+      background-color: #e63232;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">Flipkart - My Profile</div>
+
+  <div class="profile-box">
+    <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Profile" class="profile-pic">
+    <div class="info">
+      <h2 id="username">Esita Hatua</h2>
+      <p id="useremail">esitahatua@gmail.com</p>
+      <p id="useraddress">Address: 123, New Delhi, India</p>
+      <button class="btn-logout" onclick="logout()">Logout</button>
+    </div>
+  </div>
+
+  <script>
+    // Example: Load user data from localStorage (after signup/login)
+    const user = JSON.parse(localStorage.getItem("user"));
+
+    if (user) {
+      document.getElementById("username").textContent = user.name || "Flipkart User";
+      document.getElementById("useremail").textContent = "Email: " + user.email;
+      document.getElementById("useraddress").textContent = "Address: " + (user.address || "Not set");
+    }
+
+    function logout() {
+      localStorage.removeItem("user");
+      alert("Logged out successfully!");
+      window.location.href = "login.html"; // or your homepage
+    }
+  </script>
+
+</body>
+</html>
